@@ -1,10 +1,10 @@
 import Image from "next/image";
 
 export default function Hero({
-  imageSrc = "/toronto-skyline.jpg",
-  imageClassName = "scale-105 object-top",
-  title = "University of Toronto Engineering Students Consulting Association",
-  titleClassName = "text-3xl font-bold md:text-5xl",
+  imageSrc = "/toronto-hero2.jpg",
+  imageClassName = "object-[50%_62%]",
+  title = "UTESCA",
+  titleClassName = "text-6xl font-black tracking-tight md:text-8xl",
 }: {
   imageSrc?: string;
   imageClassName?: string;
