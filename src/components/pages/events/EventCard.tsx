@@ -129,7 +129,7 @@ export default function EventCard({
               href={albumLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="block relative w-full h-56 rounded-lg bg-card cursor-pointer overflow-hidden"
+              className="block relative w-full h-56 md:h-72 rounded-lg bg-card cursor-pointer overflow-hidden"
             >
               {image ? (
                 <Image
@@ -152,7 +152,7 @@ export default function EventCard({
               )}
             </a>
           ) : (
-            <div className="relative w-full h-56 rounded-lg bg-card overflow-hidden">
+            <div className="relative w-full h-56 md:h-72 rounded-lg bg-card overflow-hidden">
               {image ? (
                 <Image
                   src={image}
@@ -191,7 +191,7 @@ export default function EventCard({
             </CollapsibleTrigger>
 
             <div className="flex flex-col items-start text-left">
-              <h3 className="text-2xl font-normal ">{title}</h3>
+              <h3 className="text-2xl font-normal md:text-3xl">{title}</h3>
               {category && (
                 <span className="text-muted-foreground italic">{category}</span>
               )}
