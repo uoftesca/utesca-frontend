@@ -34,6 +34,7 @@ export interface RegistrationFormSchema {
     autoAccept?: boolean;
     fields: RegistrationFormField[];
     editable?: string[];
+    payment?: { zeffyLink: string } | null; // present only on paid events
 }
 
 export interface UploadFileRequest {

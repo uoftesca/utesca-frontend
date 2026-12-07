@@ -48,6 +48,7 @@ import {
   EditRegistrationHeader,
   InitialRegistrationHeader,
 } from "./RegistrationFormHeader";
+import { ZeffyEmbed } from "./ZeffyEmbed";
 
 type RegistrationFormProps = {
   readonly event: PublicEventDetail;
@@ -830,6 +831,39 @@ export function RegistrationForm({
               </Alert>
             )}
 
+            {mode === RegistrationFormMode.Create && schema.payment?.zeffyLink && (
+              <Alert className="border-amber-300 bg-amber-50 text-amber-900">
+                <CircleAlert className="h-4 w-4 !text-amber-700" />
+                <AlertTitle className="font-bold">
+                  This is a paid event. Pay on Zeffy below before submitting.
+                </AlertTitle>
+                <AlertDescription className="space-y-2">
+                  <p className="font-bold">
+                    IMPORTANT: Pay on Zeffy with the SAME email address you enter in this
+                    registration form.
+                  </p>
+                  <p>
+                    We find your payment by that email. If the emails don&apos;t match,{" "}
+                    <strong>your registration will be rejected</strong> and you can&apos;t submit
+                    this form until a payment with that email is found.
+                  </p>
+                </AlertDescription>
+              </Alert>
+            )}
+
+            {mode === RegistrationFormMode.Create && schema.payment?.zeffyLink && (
+              <div className="space-y-3">
+                <p className="text-base font-bold text-amber-900">
+                  Step 1: Pay below using the same email you will enter in this form.
+                </p>
+                <ZeffyEmbed zeffyLink={schema.payment.zeffyLink} />
+                <p className="text-base font-bold text-amber-900">
+                  Step 2: After paying, fill in the form below with the SAME email you used on
+                  Zeffy, then submit.
+                </p>
+              </div>
+            )}
+
             <FieldSet className="space-y-6">
               <FieldSeparator />
               <FieldGroup className="grid gap-6 md:grid-cols-2">
@@ -865,6 +899,11 @@ export function RegistrationForm({
                             {field.helperText}
                           </FieldDescription>
                         )}
+                        {field.id === "email" && schema.payment?.zeffyLink && (
+                          <FieldDescription className="font-bold text-amber-900">
+                            Must be the SAME email you used to pay on Zeffy.
+                          </FieldDescription>
+                        )}
                         <FieldError errors={combinedErrors} />
                       </FieldContent>
                     </Field>
@@ -874,6 +913,15 @@ export function RegistrationForm({
             </FieldSet>
 
             <div className="flex flex-col gap-4">
+              {mode === RegistrationFormMode.Create && schema.payment?.zeffyLink && (
+                <p className="text-base font-bold text-amber-900">
+                  Before submitting: make sure you paid on Zeffy with{" "}
+                  {typeof formValues.email === "string" && formValues.email.trim()
+                    ? formValues.email.trim()
+                    : "the email above"}
+                  .
+                </p>
+              )}
               <Button
                 type="submit"
                 size="lg"
